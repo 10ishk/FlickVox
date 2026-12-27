@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <FontFamily x:Key="Font.UI">pack://application:,,,/Assets/Fonts/#Figtree, Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="Font.Brand">pack://application:,,,/Assets/Fonts/#Figtree, Segoe UI</FontFamily>
+  <FontFamily x:Key="Font.Accessible">pack://application:,,,/Assets/Fonts/#Atkinson Hyperlegible, Segoe UI</FontFamily>
+
+  <!-- Type scale (28 / 20 / 14 / 13) -->
+  <sys:Double x:Key="Size.Title">28</sys:Double>
+  <sys:Double x:Key="Size.Line">20</sys:Double>
+  <sys:Double x:Key="Size.Control">14</sys:Double>
+  <sys:Double x:Key="Size.Hint">13</sys:Double>
+
+  <!-- Spacing scale (4 / 8 / 12 / 16 / 24 / 32) -->
+  <sys:Double x:Key="Space.4">4</sys:Double>
+  <sys:Double x:Key="Space.8">8</sys:Double>
+  <sys:Double x:Key="Space.12">12</sys:Double>
+  <sys:Double x:Key="Space.16">16</sys:Double>
+  <sys:Double x:Key="Space.24">24</sys:Double>
+  <sys:Double x:Key="Space.32">32</sys:Double>
+
+  <Thickness x:Key="Space.Small">8</Thickness>
+  <Thickness x:Key="Space.Medium">16</Thickness>
+  <Thickness x:Key="Space.Window">24</Thickness>
+  <Thickness x:Key="Space.Card">16</Thickness>
+
+  <!-- Radii (pill half-heights 22/18/32, card 24, row 16, field 12) -->
+  <CornerRadius x:Key="Radius.Pill">22</CornerRadius>
+  <CornerRadius x:Key="Radius.Card">24</CornerRadius>
+  <CornerRadius x:Key="Radius.Row">16</CornerRadius>
+  <CornerRadius x:Key="Radius.Field">12</CornerRadius>
+  <CornerRadius x:Key="Radius.Control">16</CornerRadius>
+
+  <!-- Minimum interactive target -->
+  <sys:Double x:Key="Size.Target">44</sys:Double>
+</ResourceDictionary>

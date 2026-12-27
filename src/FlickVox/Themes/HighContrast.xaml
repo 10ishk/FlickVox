@@ -1,5 +1,45 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <Color x:Key="Color.Background">#000000</Color><Color x:Key="Color.Surface">#000000</Color>
-  <Color x:Key="Color.SurfaceRaised">#000000</Color><Color x:Key="Color.SurfaceHover">#222222</Color>
-  <Color x:Key="Color.Accent">#FFD400</Color>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:Boolean x:Key="Theme.IsDark">True</sys:Boolean>
+  <sys:Boolean x:Key="Theme.IsHighContrast">True</sys:Boolean>
+  <Thickness x:Key="Live.BorderThickness">3</Thickness>
+  <Thickness x:Key="LiveCall.BorderThickness">3</Thickness>
+
+  <Color x:Key="Color.Bg">#000000</Color>
+  <Color x:Key="Color.Card">#000000</Color>
+  <Color x:Key="Color.Raised">#000000</Color>
+  <Color x:Key="Color.Ink">#FFFFFF</Color>
+  <Color x:Key="Color.Muted">#FFFFFF</Color>
+  <Color x:Key="Color.Line">#FFFFFF</Color>
+  <Color x:Key="Color.Error">#FFFFFF</Color>
+  <Color x:Key="Color.Focus">#1AEBFF</Color>
+
+  <Color x:Key="Color.Me">#1AEBFF</Color>
+  <Color x:Key="Color.MeEnd">#1AEBFF</Color>
+  <Color x:Key="Color.MeTrack">#000000</Color>
+  <Color x:Key="Color.MeText">#000000</Color>
+
+  <Color x:Key="Color.Call">#1AEBFF</Color>
+  <Color x:Key="Color.CallEnd">#1AEBFF</Color>
+  <Color x:Key="Color.CallTrack">#000000</Color>
+  <Color x:Key="Color.CallText">#000000</Color>
+
+  <SolidColorBrush x:Key="Brush.Bg" Color="{StaticResource Color.Bg}"/>
+  <SolidColorBrush x:Key="Brush.Card" Color="{StaticResource Color.Card}"/>
+  <SolidColorBrush x:Key="Brush.Raised" Color="{StaticResource Color.Raised}"/>
+  <SolidColorBrush x:Key="Brush.Ink" Color="{StaticResource Color.Ink}"/>
+  <SolidColorBrush x:Key="Brush.Muted" Color="{StaticResource Color.Muted}"/>
+  <SolidColorBrush x:Key="Brush.Line" Color="{StaticResource Color.Line}"/>
+  <SolidColorBrush x:Key="Brush.Error" Color="{StaticResource Color.Error}"/>
+  <SolidColorBrush x:Key="Brush.Focus" Color="{StaticResource Color.Focus}"/>
+  <SolidColorBrush x:Key="Brush.Me" Color="{StaticResource Color.Me}"/>
+  <SolidColorBrush x:Key="Brush.MeFill" Color="{StaticResource Color.Me}"/>
+  <SolidColorBrush x:Key="Brush.MeTrack" Color="{StaticResource Color.MeTrack}"/>
+  <SolidColorBrush x:Key="Brush.MeText" Color="{StaticResource Color.MeText}"/>
+  <SolidColorBrush x:Key="Brush.Call" Color="{StaticResource Color.Call}"/>
+  <SolidColorBrush x:Key="Brush.CallFill" Color="{StaticResource Color.Call}"/>
+  <SolidColorBrush x:Key="Brush.CallTrack" Color="{StaticResource Color.CallTrack}"/>
+  <SolidColorBrush x:Key="Brush.CallText" Color="{StaticResource Color.CallText}"/>
+  <SolidColorBrush x:Key="Brush.LiveCallOutline" Color="{StaticResource Color.Line}"/>
 </ResourceDictionary>

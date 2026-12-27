@@ -1,68 +1,83 @@
 <div align="center">
-  <img src="src/FlickVox/Assets/Branding/flickvox-icon.png" alt="FlickVox Local Signal logo" width="112">
+  <img src="src/FlickVox/Assets/Branding/flickvox-icon.png" alt="FlickVox logo" width="112">
   <h1>FlickVox</h1>
-  <p>A lightweight Windows text-to-speech companion powered by Piper.</p>
-  <p><strong>Ctrl+Alt+T → Type → Enter → Speak in the background.</strong></p>
+  <p>A lightweight offline Windows text-to-speech companion powered by Piper.</p>
+  <p><strong>Ctrl+Alt+T → Type → Enter → Colour &amp; Tide show who hears you.</strong></p>
   <p><a href="https://github.com/10ishk/FlickVox/releases"><strong>Download from GitHub Releases</strong></a></p>
 </div>
 
-FlickVox is a .NET 10 WPF application with a unified quick pill and expanded workspace. Speech runs locally after Piper and a voice model have been downloaded. The current draft, playback controls and saved phrases stay available as you switch modes.
+FlickVox is a .NET 10 WPF desktop application built around a single morphing capsule with an inline tray, dual `Only you` / `My call` audio outputs, left-to-right Tide playback progress, one-line speech queueing, and a 5-state system tray icon & menu.
 
-![FlickVox expanded window with an empty composer and no personal data](docs/screenshots/expanded.jpg)
+<p align="center">
+  <img src="docs/screenshots/capsule-idle.png" alt="FlickVox capsule in idle state" width="460"><br><br>
+  <img src="docs/screenshots/capsule-live-call.png" alt="FlickVox live-to-call capsule with Tide playback" width="460">
+</p>
 
 ## Features
 
-- Global quick-pill hotkey, immediate hide on submission when enabled, and background speech. Reopen the pill to Stop; FlickVox does not forcibly restore focus to another app.
-- Minimal first-run composer and **Set up voices** prompt. After successful speech, an overflow menu unlocks voice preview, speed, output routing, saved phrases, recent messages and Repeat.
-- Six configured US English Piper voices: **Ryan Low, Medium, High** and **Lessac Low, Medium, High**. Voice Manager downloads model/configuration pairs on request; voices are not bundled.
-- Saved phrases with edit/delete and `Alt+1`–`Alt+9` shortcuts; locally stored recent messages; cached Repeat of the last utterance.
-- Eight named themes—Midnight Violet, Signal Green, Ember, Ocean, Neon Rose, Paper, Blush Pink and High Contrast—plus System mode, keyboard focus indicators and reduced-motion support.
-- Output-device selection for local speakers or an already installed virtual audio device, plus a tray menu for opening, stopping, repeating, Settings and Exit.
+- **Morphing Capsule & 8 States:** `Idle`, `Typing`, `Preparing` (shimmer + Cancel), `Live-me` (`Only you`), `Live-call` (`Call hears this`), `Queued`, `Error` (preserves draft and offers one-click speaker fallback/fix), and `Setup needed` (`Get a voice`).
+- **Dual Audio Outputs (`Only you` / `My call`):** Keep separate output devices for local speakers/headphones and your virtual audio cable (such as Wave Link for Discord or games). Switch anytime with `Ctrl+Alt+M` or the capsule destination pill.
+- **Tide & Over-Game Pill:** Left-to-right playback fill driven by real audio progress (`NAudio` `CurrentTime` / `TotalTime`). With **Hide quick pill** enabled, a compact non-focus-stealing (`WS_EX_NOACTIVATE`) pill displays while speaking and exits `160 ms` after completion.
+- **One-Line Queue & Echo History:** Press `Enter` while speaking to snapshot `(text, destination)` as the next line; `Esc` stops current speech and clears the queue. Press `Up`/`Down` to recall recent lines with two floating Echo ghost cards.
+- **Inline Opened Tray (`Ctrl+E`):** Quick lines (`Alt+1`–`Alt+9`) with in-place editing (`Enter` saves, `Esc` cancels) and 6-second Delete `Undo`, `Just said` (`Say again`, `Keep`), voice/speed controls, and unified Settings.
+- **5-State System Tray Icon & Styled Menu:** Taskbar icon adapts automatically to Windows Light, Dark, and High Contrast taskbars across `Ready`, `Preparing` (hollow ring), `Only you` (solid dot), `Call hears` (bright lime tile), and `Problem` (`!`), paired with a styled WPF tray menu.
+- **Six Palettes & Unified Settings:** **Afterglow** *(default)*, **Plum Lime**, **Forest Apricot**, **Graphite Coral**, **Berry Mint**, and **Ink and Paper**, each with Light, Dark, and `System default` modes plus automatic Windows High Contrast and reduced-motion support. Unified 4-tab Settings (`Sound`, `Voices`, `Window`, `Look`) handles first-run Piper + voice downloads (`Ryan` and `Lessac` Low/Medium/High) in one place.
 
-## Download and first run
+<p align="center">
+  <img src="docs/screenshots/capsule-tray.png" alt="FlickVox capsule with opened quick lines tray" width="460">&nbsp;&nbsp;
+  <img src="docs/screenshots/tray-menu.png" alt="FlickVox 5-state styled tray menu" width="240">
+</p>
 
-The preview package targets **Windows x64** and is self-contained; the .NET desktop runtime need not be installed separately. Download `FlickVox-v0.1.0-win-x64.zip` from [GitHub Releases](https://github.com/10ishk/FlickVox/releases), check its accompanying SHA-256 file, extract the entire ZIP into a folder you control, and run `FlickVox.exe` from that folder. Keep the extracted files together. There is no separately verified installer in this preview.
+<p align="center">
+  <img src="docs/screenshots/settings-look.png" alt="FlickVox unified Settings Look tab" width="600">
+</p>
 
-On first run, choose **Set up voices**. FlickVox downloads the compatible Piper runtime from its official release and lets you install a voice in Voice Manager. An internet connection is needed for those downloads, but synthesis and playback operate offline afterward. Settings, history, phrases and downloaded voice/runtime files are stored under `%LOCALAPPDATA%\FlickVox`; they are not part of the ZIP. The app is unsigned—Windows may warn about an unknown publisher. Do not bypass a security block you do not trust.
+## Install & First Run
 
-## Gaming and Discord routing
+Download the Windows x64 setup EXE and its SHA-256 file. Verify the checksum, quit any running FlickVox from its notification-area menu, and run setup. Open **FlickVox Local Preview** from Start. [GitHub Releases](https://github.com/10ishk/FlickVox/releases)
 
-Press `Ctrl+Alt+T`, type and press Enter. With **Hide quick pill** enabled, the pill hides immediately while Piper generates and plays the message. Press the hotkey again to reopen Stop. In an exclusive-fullscreen game or where another app owns the shortcut, visibility and focus can vary; test your actual setup.
+Setup installs per-user into `%LOCALAPPDATA%\Programs\FlickVox-LocalPreview`. The preview saves settings, voices, and phrases to `%LOCALAPPDATA%\FlickVox-LocalPreview`, which uninstall preserves. FlickVox shares a single-instance lock across builds. The installer and application are unsigned.
 
-For Discord or another voice-chat app, select an **existing virtual audio output** in FlickVox and select its paired input as your microphone in the chat app. FlickVox does not install a virtual device or change Windows audio defaults. Choosing ordinary speakers plays locally; it does not feed a microphone.
+On first run, click **Get a voice** to open **Settings → Sound**, download the official Piper runtime, and install a voice on the **Voices** tab. Internet access is only used for those initial downloads; synthesis and playback run offline afterward.
 
-## Keyboard shortcuts
+For **My call**, select an explicit audio endpoint in **Sound**. If you used an older build, select the endpoint again so FlickVox can remember its Windows device ID. Speech pauses at the routing error if that endpoint is unavailable.
+
+## Gaming & Discord Routing
+
+1. In **Settings → Sound**, set **Just me** to your headphones/speakers and **My call** to an installed virtual audio output (for example, Wave Link or VB-Cable), and choose that virtual device's paired input as your microphone in Discord/chat.
+2. Press `Ctrl+Alt+T`, type your line, switch to **Call hears this** (`Ctrl+Alt+M`), and press `Enter`.
+3. With **Hide quick pill** on, focus returns immediately to your game while the non-activating over-game pill tracks playback (`Alt+Tab` / game focus is never stolen).
+
+## Keyboard Shortcuts
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl+Alt+T` | Summon the quick pill (default configurable global hotkey) |
-| `Enter` | Speak composer text |
+| `Ctrl+Alt+T` | Summon the capsule (configurable global hotkey) |
+| `Ctrl+Alt+M` | Switch destination between `Only you` and `My call` (configurable global hotkey) |
+| `Enter` | Speak draft, or queue next line while speaking |
 | `Shift+Enter` | Insert a newline |
-| `Esc` | Close overflow, Stop, or hide the window, in that order |
-| `Ctrl+E` | Toggle quick and expanded modes |
-| `Ctrl+S` | Save current phrase |
-| `Ctrl+R` | Repeat last message |
+| `Up` / `Down` | Recall recent lines with Echo ghost preview |
+| `Ctrl+E` | Toggle the opened quick-lines tray |
+| `Ctrl+S` | Save current draft as a quick line |
+| `Ctrl+R` | Say last line again |
 | `Ctrl+L` | Clear composer |
-| `Alt+1`–`Alt+9` | Speak one of the first nine saved phrases |
+| `Alt+1`–`Alt+9` | Speak one of the first nine quick lines |
+| `Esc` | Cancel inline edit, close tray, stop speech & clear queue, or hide capsule |
 
-Only the configured summon hotkey is global; other shortcuts require FlickVox keyboard focus. The quick-pill drag grip also expands on double-click.
+## Build & Package Installer From Source
 
-## Build from source
-
-Install the .NET 10 SDK on Windows x64, clone this repository, then run:
+Requirements on Windows x64: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [NSIS 3 (`makensis`)](https://nsis.sourceforge.io/Download).
 
 ```powershell
-dotnet publish src/FlickVox/FlickVox.csproj -c Release -r win-x64 --self-contained true -o src/FlickVox/bin/Release/publish
+# Build solution & smoke project
+dotnet build FlickVox.sln
+
+# Build self-contained publish + upgradeable NSIS installer in dist/
+powershell -ExecutionPolicy Bypass -File scripts/Build-Installer.ps1
 ```
 
-Run `src/FlickVox/bin/Release/publish/FlickVox.exe`. The source-only `scripts/Install-FlickVox.ps1` is not included in the preview ZIP and has not been validated as a standalone installer. For isolated development checks, set `FLICKVOX_DATA_ROOT` for the FlickVox process to a temporary directory; without it, the normal per-user path above is used.
+For isolated local checks without touching `%LOCALAPPDATA%\FlickVox`, set `FLICKVOX_DATA_ROOT` to a temporary directory before launching `FlickVox.exe`.
 
-## Known limitations
+## License & Acknowledgements
 
-- Only the six listed US English voice models are configured. Model downloads require connectivity; voice-model redistribution licenses differ, so models are not packaged.
-- Virtual audio routing depends on third-party devices. Audible output, game-specific overlay behavior, exclusive-fullscreen visibility, and every hardware/DPI combination have not been exhaustively verified.
-- The binary is unsigned. Pinned taskbar icon changes may be delayed by Windows icon caching.
-
-## License and acknowledgements
-
-FlickVox is [MIT licensed](LICENSE), created and maintained by [10ishk](https://github.com/10ishk). Speech synthesis is powered by [Piper](https://github.com/rhasspy/piper); playback uses [NAudio](https://github.com/naudio/NAudio). Font and Fluent icon licenses, runtime details and model-license cautions are in [third-party notices](THIRD_PARTY_NOTICES.md).
+FlickVox is [MIT licensed](LICENSE), created and maintained by [10ishk](https://github.com/10ishk). Speech synthesis is powered by [Piper](https://github.com/rhasspy/piper); playback uses [NAudio](https://github.com/naudio/NAudio). Font (`Figtree`, `Atkinson Hyperlegible`) and Fluent icon notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

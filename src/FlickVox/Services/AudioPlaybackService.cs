@@ -1,11 +1,13 @@
 using NAudio.Wave;
+using NAudio.CoreAudioApi;
+using System.Runtime.InteropServices;
 
 namespace FlickVox.Services;
 
 public sealed class AudioPlaybackService : IDisposable
 {
     readonly object _gate = new();
-    WaveOutEvent? _output;
+    IWavePlayer? _output;
     AudioFileReader? _reader;
 
     public bool IsPlaying
@@ -13,15 +15,59 @@ public sealed class AudioPlaybackService : IDisposable
         get { lock (_gate) return _output?.PlaybackState == PlaybackState.Playing; }
     }
 
-    public async Task PlayAsync(string file, float volume, int device, CancellationToken ct)
+    public TimeSpan CurrentTime => GetPosition().Current;
+    public TimeSpan TotalTime => GetPosition().Total;
+
+    public (TimeSpan Current, TimeSpan Total) GetPosition()
+    {
+        lock (_gate)
+        {
+            if (_reader is null || _output is null) return (TimeSpan.Zero, TimeSpan.Zero);
+            try { return (_reader.CurrentTime, _reader.TotalTime); }
+            catch (ObjectDisposedException) { return (TimeSpan.Zero, TimeSpan.Zero); }
+        }
+    }
+
+    internal const string CallOutputUnavailable = "Choose an available My call output in Sound settings.";
+
+    internal static bool IsCallOutputAvailable(string? endpointId)
+    {
+        if (string.IsNullOrWhiteSpace(endpointId)) return false;
+        using var enumerator = new MMDeviceEnumerator();
+        using var endpoint = FindCallOutput(enumerator, endpointId);
+        return endpoint is not null;
+    }
+
+    static MMDevice? FindCallOutput(MMDeviceEnumerator enumerator, string endpointId)
+    {
+        MMDevice? endpoint = null;
+        try
+        {
+            endpoint = enumerator.GetDevice(endpointId);
+            if (endpoint.DataFlow == DataFlow.Render && endpoint.State == DeviceState.Active)
+                return endpoint;
+        }
+        catch (COMException) { }
+        catch (ArgumentException) { }
+        endpoint?.Dispose();
+        return null;
+    }
+
+    public async Task PlayAsync(string file, float volume, int device, CancellationToken ct,
+        string? callEndpointId = null, Action? started = null)
     {
         Stop();
         ct.ThrowIfCancellationRequested();
+        using var enumerator = callEndpointId is null ? null : new MMDeviceEnumerator();
+        using var endpoint = enumerator is null ? null : FindCallOutput(enumerator, callEndpointId!)
+            ?? throw new InvalidOperationException(CallOutputUnavailable);
         var reader = new AudioFileReader(file) { Volume = volume };
-        WaveOutEvent? output = null;
+        IWavePlayer? output = null;
         try
         {
-            output = new WaveOutEvent { DeviceNumber = device };
+            output = endpoint is null
+                ? new WaveOutEvent { DeviceNumber = device }
+                : new WasapiOut(endpoint, AudioClientShareMode.Shared, true, 100);
             var finished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             output.PlaybackStopped += (_, args) =>
             {
@@ -33,33 +79,28 @@ public sealed class AudioPlaybackService : IDisposable
             using var registration = ct.Register(Stop);
             ct.ThrowIfCancellationRequested();
             output.Play();
+            started?.Invoke();
             await finished.Task.WaitAsync(ct);
         }
         finally
         {
-            Stop(); // Release the WAV handle before Piper deletes its temporary file.
-            output?.Dispose();
-            reader.Dispose();
+            lock (_gate)
+            {
+                if (ReferenceEquals(_output, output))
+                {
+                    _output = null;
+                    _reader = null;
+                }
+            }
+            try { output?.Dispose(); }
+            finally { reader.Dispose(); }
         }
     }
 
     public void Stop()
     {
-        WaveOutEvent? output;
-        AudioFileReader? reader;
         lock (_gate)
-        {
-            output = _output;
-            reader = _reader;
-            _output = null;
-            _reader = null;
-        }
-        if (output is not null)
-        {
-            try { output.Stop(); }
-            finally { output.Dispose(); }
-        }
-        reader?.Dispose();
+            _output?.Stop();
     }
 
     public void Dispose() => Stop();
